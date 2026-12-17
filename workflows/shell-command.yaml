@@ -1,0 +1,28 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: shell-command-
+spec:
+  entrypoint: print-message
+  arguments:
+    parameters:
+      - name: name
+      - name: message
+
+  templates:
+    - name: print-message
+      inputs:
+        parameters:
+          - name: name
+          - name: message
+      container:
+        image: alpine:3.20
+        command: [sh, -c]
+        args:
+          - |
+            printf 'Name: %s\n' "$1"
+            printf 'Message: %s\n' "$2"
+          - "--"
+          - "{{inputs.parameters.name}}"
+          - "{{inputs.parameters.message}}"

@@ -1,0 +1,28 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: python-concat-
+spec:
+  entrypoint: concatenate
+  arguments:
+    parameters:
+      - name: string1
+      - name: string2
+
+  templates:
+    - name: concatenate
+      inputs:
+        parameters:
+          - name: string1
+          - name: string2
+      container:
+        image: python:3.11
+        command: [python, -c]
+        args:
+          - |
+            import sys
+            result = sys.argv[1] + sys.argv[2]
+            print(result)
+          - "{{inputs.parameters.string1}}"
+          - "{{inputs.parameters.string2}}"

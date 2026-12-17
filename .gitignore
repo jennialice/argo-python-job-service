@@ -1,0 +1,32 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Kubernetes configuration and credentials
+.kube/
+kubeconfig
+*.kubeconfig
+
+# Go build output
+/bin/
+/dist/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Logs and coverage
+*.log
+coverage.out
+coverage.html
+
+# macOS
+.DS_Store
+
+# Editor files
+*.swp
+*.swo
